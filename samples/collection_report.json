@@ -1,0 +1,65 @@
+{
+  "klines_rows_returned": 9,
+  "klines_closed_rows": 8,
+  "klines_bytes_per_row": 178.4,
+  "weight_header": "22",
+  "history": {
+    "BTCUSDT": {
+      "rows_in_one_request": 1000,
+      "first_open_utc": "2025-11-18T15:00:00+00:00"
+    },
+    "ETHUSDT": {
+      "rows_in_one_request": 1000,
+      "first_open_utc": "2025-11-18T15:00:00+00:00"
+    },
+    "SOLUSDT": {
+      "rows_in_one_request": 1000,
+      "first_open_utc": "2025-11-18T15:00:00+00:00"
+    },
+    "XRPUSDT": {
+      "rows_in_one_request": 1000,
+      "first_open_utc": "2025-11-18T15:00:00+00:00"
+    },
+    "BNBUSDT": {
+      "rows_in_one_request": 1000,
+      "first_open_utc": "2025-11-18T15:00:00+00:00"
+    }
+  },
+  "reference_prices": {
+    "BTCUSDT": 63953.53,
+    "ETHUSDT": 1792.28,
+    "SOLUSDT": 74.29,
+    "XRPUSDT": 0.9885,
+    "BNBUSDT": 589.5
+  },
+  "clients_rows": 500,
+  "clients_bytes": 21386,
+  "clients_segments": {
+    "RETAIL": 401,
+    "PRO": 79,
+    "INSTITUTIONAL": 20
+  },
+  "orders": {
+    "events": 20000,
+    "avg_bytes_per_event": 241.6,
+    "events_per_second": 1.017,
+    "events_per_day_est": 87903,
+    "mb_per_day_est": 21.2,
+    "duplicate_events_pct": 1.07,
+    "late_events_pct": 1.95,
+    "null_channel_pct": 0.43,
+    "status": {
+      "FILLED": 18586,
+      "REJECTED": 798,
+      "CANCELLED": 616
+    },
+    "symbol": {
+      "SOLUSDT": 3062,
+      "ETHUSDT": 5073,
+      "BTCUSDT": 7980,
+      "BNBUSDT": 1557,
+      "XRPUSDT": 2328
+    }
+  },
+  "clients_over_limit_after_simulation": 50
+}
