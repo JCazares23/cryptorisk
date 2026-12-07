@@ -103,8 +103,16 @@ class OrderSimulator:
         price = self._price(symbol, side, order_type)
         median, sigma = NOTIONAL_BY_SEGMENT[str(client["segment"])]
         notional = self.rng.lognormvariate(math.log(median), sigma)
-        quantity = notional / price
+        # se redondea antes de mover la posicion para que coincida con lo que se publica
+        quantity = round(notional / price, 8)
         status = _pick(self.rng, STATUSES)
+        if side == "SELL":
+            # sin margen ni prestamos: no se puede vender mas de lo que se tiene
+            held = math.floor(self.positions[(client_id, symbol)] * 1e8) / 1e8
+            if held <= 0:
+                status = "REJECTED"
+            elif quantity > held:
+                quantity = held
         if status == "FILLED":
             signed = quantity if side == "BUY" else -quantity
             self.positions[(client_id, symbol)] += signed
@@ -123,7 +131,7 @@ class OrderSimulator:
             "symbol": symbol,
             "side": side,
             "order_type": order_type,
-            "quantity": round(quantity, 8),
+            "quantity": quantity,
             "price": round(price, 4),
             "channel": channel,
             "status": status,

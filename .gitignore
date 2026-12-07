@@ -24,3 +24,4 @@ landing/orders/*
 # Modelos entrenados
 models/
 .pytest_cache/
+landing/estado_generador.json
