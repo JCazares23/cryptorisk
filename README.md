@@ -26,7 +26,7 @@ primera vez), carga clientes y posiciones, y después corre el flujo cada 15 min
 `generator` deja un archivo nuevo de órdenes cada 5 minutos.
 
 - Dashboard: http://localhost:8501
-- Postgres (opcional, para consultar): `localhost:5433`, usuario/clave/base `cryptorisk`
+- Postgres (opcional, para consultar): `127.0.0.1:5433`, usuario/clave/base `cryptorisk`
 - Logs: `logs/pipeline.log` (una línea JSON por paso) y `docker compose logs -f pipeline`
 
 El archivo `.env` es opcional: si no existe se usan los valores de `.env.example`. Las credenciales

@@ -23,7 +23,7 @@ _cargar_env()
 POSTGRES_USER = os.getenv("POSTGRES_USER", "cryptorisk")
 POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "cryptorisk")
 POSTGRES_DB = os.getenv("POSTGRES_DB", "cryptorisk")
-POSTGRES_HOST = os.getenv("POSTGRES_HOST", "localhost")
+POSTGRES_HOST = os.getenv("POSTGRES_HOST", "127.0.0.1")
 POSTGRES_PORT = int(os.getenv("POSTGRES_PORT", "5433"))
 
 SEED = int(os.getenv("SEED", "42"))
