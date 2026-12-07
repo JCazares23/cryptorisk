@@ -16,3 +16,11 @@ data/stream/
 Thumbs.db
 .vscode/
 .idea/
+
+# Archivos de ordenes que deja el generador
+landing/orders/*
+!landing/orders/.gitkeep
+
+# Modelos entrenados
+models/
+.pytest_cache/

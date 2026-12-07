@@ -1,0 +1,71 @@
+services:
+  postgres:
+    image: postgres:16.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cryptorisk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cryptorisk}
+      POSTGRES_DB: ${POSTGRES_DB:-cryptorisk}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cryptorisk -d cryptorisk"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # crea las tablas, carga la historia y despues corre el flujo cada 15 minutos
+  pipeline:
+    build: .
+    command: ["python", "-m", "cryptorisk.run", "servicio"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./logs:/app/logs
+      - ./landing:/app/landing
+      - ./data:/app/data
+    restart: unless-stopped
+
+  # simulador de ordenes: deja un archivo nuevo en landing/orders cada 5 minutos
+  generator:
+    build: .
+    command: ["python", "-m", "cryptorisk.run", "generar", "--continuo"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./landing:/app/landing
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "dashboard/app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
