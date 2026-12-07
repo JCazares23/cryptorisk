@@ -56,7 +56,7 @@ class Corrida:
         with open(config.CARPETA_LOGS / "pipeline.log", "a", encoding="utf-8") as archivo:
             archivo.write(json.dumps(fila, ensure_ascii=False, default=str) + "\n")
         print(
-            f"{fila['inicio_utc']}  {paso.nombre:<32} {estado:<9} "
+            f"{fila['inicio_utc']}  {paso.nombre:<40} {estado:<9} "
             f"leidas={paso.leidas:<7} escritas={paso.escritas:<7} rechazadas={paso.rechazadas}"
             + (f"  error={error}" if error else ""),
             flush=True,

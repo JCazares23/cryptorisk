@@ -9,7 +9,10 @@ ID_CANDADO = 20261206
 
 
 def conectar(autocommit=False):
-    return psycopg.connect(config.url_postgres(), autocommit=autocommit)
+    # todas las horas del proyecto son UTC
+    return psycopg.connect(
+        config.url_postgres(), autocommit=autocommit, options="-c TimeZone=UTC"
+    )
 
 
 def ejecutar_archivo(conexion, ruta):
