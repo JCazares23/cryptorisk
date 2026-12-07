@@ -1,4 +1,6 @@
 """Conexion a Postgres, ejecucion de archivos .sql y checkpoints."""
+from decimal import Decimal
+
 import pandas as pd
 import psycopg
 
@@ -34,7 +36,12 @@ def consulta_df(sql, parametros=None):
     with conectar() as conexion, conexion.cursor() as cursor:
         cursor.execute(sql, parametros)
         columnas = [c.name for c in cursor.description]
-        return pd.DataFrame(cursor.fetchall(), columns=columnas)
+        df = pd.DataFrame(cursor.fetchall(), columns=columnas)
+    # los numeric de Postgres llegan como Decimal; las graficas necesitan float
+    for columna in df.columns:
+        if df[columna].map(lambda x: isinstance(x, Decimal)).any():
+            df[columna] = df[columna].astype(float)
+    return df
 
 
 def leer_checkpoint(conexion, nombre):
